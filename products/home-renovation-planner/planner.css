@@ -1,0 +1,38 @@
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+}
+
+.planner-copy .eyebrow {
+  font-size: 0.9rem;
+}
+
+.planner-copy h1 {
+  margin: 0.3em 0;
+}
+
+.planner-cover {
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  height: auto;
+  border-radius: 8px;
+  justify-self: center;
+}
+
+.planner-details {
+  background: #f5f2eb;
+  padding: clamp(36px, 6vw, 72px) 0;
+}
+
+.planner-details .planner-grid {
+  align-items: start;
+}
+
+@media (max-width: 740px) {
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
+}
