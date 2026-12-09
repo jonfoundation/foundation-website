@@ -56,6 +56,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="/js/analytics.js"></script>
+  <style>
+    .homepage-planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+    }
+    .homepage-planner-cover {
+      display: block;
+      width: min(100%, 320px);
+      height: auto;
+      box-shadow: 0 20px 45px rgba(13, 27, 42, .10);
+    }
+    @media (max-width: 640px) {
+      .homepage-planner-grid { grid-template-columns: 1fr; }
+      .homepage-planner-cover { width: min(100%, 240px); }
+    }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -170,10 +188,13 @@
 </section>
 
 <section class="section" id="planners" aria-labelledby="planners-heading">
-  <div class="container">
-    <h2 id="planners-heading">Home Renovation Planner</h2>
-    <p>Compare contractor bids, track your budget, and keep your renovation organized through closeout. Choose the Excel workbook or the printable PDF.</p>
-    <a class="button" href="/products/home-renovation-planner/">Explore Planner Editions</a>
+  <div class="container homepage-planner-grid">
+    <div class="resource-feature-copy">
+      <h2 id="planners-heading">Home Renovation Planner</h2>
+      <p>Compare contractor bids, track your budget, and keep your renovation organized through closeout. Choose the Excel workbook or the printable PDF.</p>
+      <a class="button" href="/products/home-renovation-planner/">Explore Planner Editions</a>
+    </div>
+    <img class="homepage-planner-cover" src="/assets/products/home-renovation-planner.jpg" alt="Excel planner preview showing a renovation budget and reserve figures" width="1200" height="1200" loading="lazy" decoding="async">
   </div>
 </section>
 <section class="section about" id="about">
