@@ -41,6 +41,7 @@
       <nav class="article-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ul>
+          <li><a href="#start">Start with these three steps</a></li>
           <li><a href="#setup">Project setup and bidding</a></li>
           <li><a href="#budget">Budget and payments</a></li>
           <li><a href="#selections">Selections, purchasing, and schedule</a></li>
@@ -50,6 +51,13 @@
         </ul>
       </nav>
       <article class="article-body" aria-label="Using the planner">
+        <h2 id="start">Start with these three steps</h2>
+        <ol>
+          <li><strong>Find your stage.</strong> Open Project Setup if you’re just starting. If work is already underway, enter your signed contract, current forecast, and next milestone first.</li>
+          <li><strong>Give each record a short ID.</strong> For example, use <code>K-03</code> for a kitchen scope item, <code>S-04</code> for a selection, and <code>INV-05</code> for an invoice. Reuse the same ID when you refer to that item on another sheet.</li>
+          <li><strong>Keep source records together.</strong> Give each proposal, invoice, or drawing a reference you can find again, such as <code>Bid B, Rev 2</code>. Use the same as-of date when updating the Budget Snapshot, Schedule, and Project Snapshot for a check-in.</li>
+        </ol>
+
         <h2 id="setup">Project setup and bidding</h2>
         <ol>
           <li>Fill in Project Setup with your goals, constraints, target dates, funding ceiling, and contingency.</li>
@@ -57,25 +65,55 @@
           <li>Record original proposals in Contractor Proposals. Use Compare the Scope to note what is included, excluded, or carried as an allowance.</li>
           <li>Record signed adjustments on Compare the Price and use continuation sheets as needed. Bring each subtotal into Net scope adjustments once. Record accepted alternates outside the base on their own line. Resolve any amounts marked TBD before relying on the comparable total.</li>
         </ol>
+        <h3>What to write on the scope and bid pages</h3>
+        <p>A scope row might read <strong>K-03</strong>, <strong>Kitchen base cabinets</strong>, <strong>Finish per cabinet quote Rev 2</strong>, and <strong>Contractor supplies and installs</strong>. On Compare the Scope, write K-03 once and mark each bid as included, excluded, allowance, or unclear. If a bid is unclear, record the question and ask for a written clarification.</p>
+        <p>On Compare the Price, copy the original base bid before entering signed adjustments. Add costs needed for equivalent scope and subtract credits where appropriate. When the detail rows fill up, number the continuation sheets and carry the totals for each contractor into the summary. Keep accepted alternates outside the base separate from scope adjustments.</p>
         <h3>Worked example · Alex &amp; Morgan</h3>
         <p>Two bids start at $248,000 and $276,000. The first needs $30,000 in net scope adjustments and the second needs $2,000. Both compare at $278,000 before any separate accepted alternates. Record each adjustment with the scope item it addresses, then use the reconciled totals to guide your follow-up questions.</p>
 
         <h2 id="budget">Budget and payments</h2>
         <p>Carry the signed contract amount into Cost Detail. Use one contract line or a breakdown that adds up to it. Record owner-paid costs separately, then update the Budget Snapshot from the current Cost Detail totals.</p>
         <p>Link allowance variances and approved changes to their cost IDs. If an approved change already covers an allowance variance, count it once in the forecast. Log any contingency draw separately as a funding decision. Record each invoice, then use its invoice ID on payments so partial payments reconcile against the correct balance.</p>
+        <h3>What each budget number means</h3>
+        <ul>
+          <li><strong>Original budget</strong> is what you planned for that cost. Keep it visible so you can see what changed.</li>
+          <li><strong>Committed</strong> is the amount you’ve signed or approved for that item. Update it when a change is approved.</li>
+          <li><strong>Latest forecast</strong> is what you currently expect the entire item to cost, including amounts already paid. Update it for known overruns and approved changes. Count the same cost once.</li>
+          <li><strong>Paid to date</strong> is money actually paid. Update it from Payments using posted transactions through the date of your Budget Snapshot.</li>
+        </ul>
+        <h3>Reconcile an invoice and payment</h3>
+        <ol>
+          <li>On Invoices, record the vendor invoice number, due date, approved amount, and related cost or change ID. If the contract calls for retainage, record the amount held so you can see the net due.</li>
+          <li>On Payments, enter the date and amount posted with the same invoice ID and the payment reference. If one payment covers multiple invoices, give each invoice its own allocation line and use the same payment reference.</li>
+          <li>Return to Invoices. Add posted payments for that invoice ID and subtract them from net due for the balance. Carry the current paid and unpaid amounts to the Budget Snapshot at your next review.</li>
+        </ol>
         <h3>Worked example · Follow a change through payment</h3>
         <p>If a $2,000 approved change is fully funded from contingency, projected final cost rises by $2,000 and remaining contingency falls by $2,000. Funding headroom stays the same. If you pay $500 against the $2,000 net invoice, log the payment and update the unpaid balance to $1,500.</p>
 
         <h2 id="selections">Selections, purchasing, and schedule</h2>
         <p>Assign a selection ID and work backward from when the item must be on site. Record who approves and orders it, the order deadline, and the latest delivery estimate. Use the same ID on the approval sheet, purchase tracker, and any affected schedule milestone.</p>
+        <h3>Follow one selection through delivery</h3>
+        <ol>
+          <li>On Selection Register, enter the room, item, decision owner, decision deadline, and the date the item needs to be on site.</li>
+          <li>Use Approve a Selection for items that need documented approval or affect cost or timing. Record the model, finish, quantity, quote revision, approved price, and who approved it.</li>
+          <li>On Purchase and Delivery Tracker, enter the buyer, vendor order reference, order date, and most recent ETA. Compare the ETA with the needed-on-site date.</li>
+          <li>On Receiving and Follow-up, check the delivered model, quantity, and condition. Record shortages or damage and update the tracker with the replacement ETA. Link a delay to the affected milestone on Schedule and Milestones.</li>
+        </ol>
         <p>For example, if a $12,000 cabinet allowance becomes a $13,500 selection, link the $1,500 difference to Budget &amp; Payments. If delivery will miss the needed-on-site date, confirm the revised installation date and notify the affected trades. Keep the original dates visible on the schedule.</p>
 
         <h2 id="administration">Construction administration</h2>
         <p>Use the Project Snapshot for your next check-in. Keep a contact list, give each question a reference, and log the answer or drawing revision that resolves it. If the decision creates work, add it to the Action List with an owner and due date. Use the Document Register to record the current version and where it is stored.</p>
 
+        <h3>Close the loop at a check-in</h3>
+        <p>Say the cabinet installer asks whether the owner or contractor supplies the hardware. Enter <code>RFI-04</code> in Questions and RFIs, reference <code>K-03</code>, and name who owes an answer and by when. When the answer arrives, record who confirmed it, when, and where the email or drawing is saved. If the owner must order the hardware, add the order to the Action List with an owner and due date. Bring any unresolved item that could delay installation to the next Project Snapshot.</p>
+
         <h2 id="closeout">Permits, inspections, and closeout</h2>
         <p>Keep permit and inspection references with the relevant schedule milestone. If an inspection needs a correction, record who is responsible, the recheck date, and the clearance record once received. Use the Walkthrough Punch List for corrections you need to verify.</p>
         <p>At handover, note which documents, warranties, and access items you received, and give anything still open an owner and due date. Record warranty dates and contact details in the Warranty Register. Use the Warranty Service Log to track later claims and confirmed repairs.</p>
+
+        <h3>Carry one open item through verification</h3>
+        <p>In Inspection Log, keep the result and report reference under the permit ID. If a correction is required, link it to the work that’s waiting on clearance and keep the original result visible when you add the reinspection. For a walkthrough issue, write the location and specific fix on the Punch List. For example, enter “Kitchen island, left drawer binds under load,” name the person responsible, and set a due date. Once you’ve tested the drawer again, add the verification date and any photo reference.</p>
+        <p>On the Handover Checklist, mark records as received, open, or not applicable. Use a continuation sheet for additional items. For warranty follow-up, record the coverage dates and provider as shown in the written warranty. Use the same warranty ID on the service log when a claim or repair needs tracking.</p>
 
         <h2 id="extra-pages">Using extra pages</h2>
         <p>Print the worksheet pages you need at Actual Size (100%). Keep the same project name and IDs across continuation sheets so you can trace adjustments, invoices, orders, and corrections. For a bound planner, keep overflow sheets with the project records and note where to find them on the last filled page.</p>
