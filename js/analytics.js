@@ -11,6 +11,11 @@
 
   const measurementId = 'G-2HFSPXJEJ8';
   const bookingUrl = 'https://calendar.app.google/AaKjGPcvFGHM815i9';
+  const plannerEditions = new Map([
+    ['4634891677', 'Excel'],
+    ['4636257773', 'Google Sheets'],
+    ['4636552136', 'Printable PDF']
+  ]);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
@@ -40,6 +45,17 @@
         sample_type: sampleType
       });
       return;
+    }
+    if (link.hostname === 'www.etsy.com' || link.hostname === 'etsy.com') {
+      const listingId = link.pathname.match(/^\/listing\/(\d+)(?:\/|$)/)?.[1];
+      const edition = plannerEditions.get(listingId);
+      if (edition) {
+        window.gtag('event', 'planner_etsy_click', {
+          planner_edition: edition,
+          link_url: link.href
+        });
+        return;
+      }
     }
     if (link.href !== bookingUrl) return;
     const location = link.closest('.site-header') ? 'header'
