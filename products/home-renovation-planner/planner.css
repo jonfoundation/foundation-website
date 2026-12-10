@@ -36,3 +36,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (min-width: 981px) {
+  .planner-editions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+  }
+}
