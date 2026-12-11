@@ -9,6 +9,11 @@
   metaScript.defer = true;
   document.head.appendChild(metaScript);
 
+  const openaiScript = document.createElement('script');
+  openaiScript.src = '/js/openai-pixel.js';
+  openaiScript.defer = true;
+  document.head.appendChild(openaiScript);
+
   const measurementId = 'G-2HFSPXJEJ8';
   const bookingUrl = 'https://calendar.app.google/AaKjGPcvFGHM815i9';
   const plannerEditions = new Map([
