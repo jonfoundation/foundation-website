@@ -13,9 +13,10 @@ for (const origin of ['https://foundationrenovationcoaching.com', 'http://founda
   vm.runInContext(code, context);
   vm.runInContext(code, context);
   const production = origin === 'https://foundationrenovationcoaching.com';
-  assert.equal(tags.length, production ? 2 : 0);
+  assert.equal(tags.length, production ? 3 : 0);
   assert.equal(listeners.length, production ? 1 : 0);
   if (!production) { assert.equal(window.dataLayer, undefined); continue; }
+  assert.equal(tags.filter(tag => tag.src === '/js/openai-pixel.js').length, 1);
   assert.equal(window.dataLayer.filter((a) => a[0] === 'config').length, 1);
   for (const location of ['header', 'contact_cta', 'footer', 'article_body']) {
     const selectors = { header: '.site-header', contact_cta: '.cta-band', footer: '.site-footer' };
