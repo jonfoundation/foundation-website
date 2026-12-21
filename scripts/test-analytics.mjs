@@ -1,22 +1,23 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { root } from './lib/resources.mjs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
 import path from 'node:path';
 
 const code = fs.readFileSync(path.join(root, 'js/analytics.js'), 'utf8');
 for (const origin of ['https://foundationrenovationcoaching.com', 'http://foundationrenovationcoaching.com', 'https://www.foundationrenovationcoaching.com', 'https://preview.foundation-website.pages.dev', 'http://localhost:4173', 'http://127.0.0.1:4173']) {
   const tags = [], listeners = [];
-  const window = { location: { origin, pathname: '/resources/kitchen-renovations/' } };
+  const window = { addEventListener() {}, location: { origin, pathname: '/resources/kitchen-renovations/' } };
   const document = { createElement: () => ({}), head: { appendChild: (tag) => tags.push(tag) }, addEventListener: (name, callback) => listeners.push(callback) };
   const context = vm.createContext({ window, document });
   vm.runInContext(code, context);
   vm.runInContext(code, context);
   const production = origin === 'https://foundationrenovationcoaching.com';
-  assert.equal(tags.length, production ? 3 : 0);
+  assert.equal(tags.length, production ? 1 : 0);
   assert.equal(listeners.length, production ? 1 : 0);
   if (!production) { assert.equal(window.dataLayer, undefined); continue; }
-  assert.equal(tags.filter(tag => tag.src === '/js/openai-pixel.js').length, 1);
+  assert.match(tags[0].src, /^https:\/\/www\.googletagmanager\.com\/gtag\/js/);
   assert.equal(window.dataLayer.filter((a) => a[0] === 'config').length, 1);
   for (const location of ['header', 'contact_cta', 'footer', 'article_body']) {
     const selectors = { header: '.site-header', contact_cta: '.cta-band', footer: '.site-footer' };
@@ -38,7 +39,7 @@ for (const origin of ['https://foundationrenovationcoaching.com', 'http://founda
     listeners[0]({ target: { closest: () => link } });
     assert.equal(window.dataLayer.length, before + 1, `${sample}: one custom event per click`);
     const event = window.dataLayer.at(-1);
-    assert.equal(event[1], sample === 'roadmap' ? 'sample_roadmap_click' : 'sample_download_click');
+    assert.equal(event[1], sample === 'roadmap' ? 'sample_roadmap_click' : sample.replace('-', '_') + '_sample_click');
     assert.equal(event[2].sample_id, 'alex-morgan');
     assert.equal(event[2].page_path, window.location.pathname);
     assert.deepEqual(Object.keys(event[2]).sort(), sample === 'roadmap'
