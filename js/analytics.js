@@ -23,7 +23,9 @@
     ['4636257773', 'Google Sheets'],
     ['4636552136', 'Printable PDF'],
     ['4646626271', 'Schedule & Gantt – Excel'],
-    ['4646628951', 'Schedule & Gantt – Google Sheets']
+    ['4646628951', 'Schedule & Gantt – Google Sheets'],
+    ['4647085574', 'Material Selection & Purchasing – Excel'],
+    ['4647088336', 'Material Selection & Purchasing – Google Sheets']
   ]);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
