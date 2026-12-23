@@ -25,7 +25,9 @@
     ['4646626271', 'Schedule & Gantt – Excel'],
     ['4646628951', 'Schedule & Gantt – Google Sheets'],
     ['4647085574', 'Material Selection & Purchasing – Excel'],
-    ['4647088336', 'Material Selection & Purchasing – Google Sheets']
+    ['4647088336', 'Material Selection & Purchasing – Google Sheets'],
+    ['4647126899', 'Kitchen Renovation Planner – Excel'],
+    ['4647119996', 'Kitchen Renovation Planner – Google Sheets']
   ]);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
