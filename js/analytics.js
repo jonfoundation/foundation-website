@@ -29,7 +29,9 @@
     ['4647126899', 'Kitchen Renovation Planner – Excel'],
     ['4647119996', 'Kitchen Renovation Planner – Google Sheets'],
     ['4647165706', 'Bathroom Renovation Planner – Excel'],
-    ['4647177067', 'Bathroom Renovation Planner – Google Sheets']
+    ['4647177067', 'Bathroom Renovation Planner – Google Sheets'],
+    ['4647819181', 'Home Addition Planner – Excel'],
+    ['4647811552', 'Home Addition Planner – Google Sheets']
   ]);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
