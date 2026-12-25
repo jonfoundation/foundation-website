@@ -33,7 +33,9 @@
     ['4647819181', 'Home Addition Planner – Excel'],
     ['4647811552', 'Home Addition Planner – Google Sheets'],
     ['4647855344', 'Final Walkthrough & Punch List – Excel'],
-    ['4647860470', 'Final Walkthrough & Punch List – Google Sheets']
+    ['4647860470', 'Final Walkthrough & Punch List – Google Sheets'],
+    ['4648149738', 'Custom Home Building Planner – Excel'],
+    ['4648152268', 'Custom Home Building Planner – Google Sheets']
   ]);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
