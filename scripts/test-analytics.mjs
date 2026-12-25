@@ -46,6 +46,16 @@ for (const origin of ['https://foundationrenovationcoaching.com', 'http://founda
       ? ['page_path', 'sample_id'] : ['page_path', 'sample_id', 'sample_type']);
     if (sample !== 'roadmap') assert.equal(event[2].sample_type, sample);
   }
+  for (const [id, format] of [['4648149738', 'Excel'], ['4648152268', 'Google Sheets']]) {
+    const before = window.dataLayer.length;
+    const link = { href: `https://www.etsy.com/listing/${id}`, hostname: 'www.etsy.com', pathname: `/listing/${id}`, getAttribute: () => null };
+    listeners[0]({ target: { closest: () => link } });
+    assert.equal(window.dataLayer.length, before + 1);
+    const event = window.dataLayer.at(-1);
+    assert.equal(event[1], 'planner_etsy_click');
+    assert.equal(event[2].planner_edition, 'Custom Home Building Planner – ' + format);
+    assert.equal(event[2].link_url, link.href);
+  }
   const before = window.dataLayer.length;
   listeners[0]({ target: { closest: () => ({ href: '/unrelated.pdf', getAttribute: () => null }) } });
   listeners[0]({ target: { closest: () => null } });
